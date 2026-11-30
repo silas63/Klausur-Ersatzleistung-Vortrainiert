@@ -1,1 +1,1 @@
-# Klausur-Ersatzleistung-INformatik
+# Klausur-Ersatzleistung-Informatik
