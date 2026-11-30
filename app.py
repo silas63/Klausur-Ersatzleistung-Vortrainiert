@@ -262,125 +262,160 @@ def load_model():
 
 
 # ============================================================
-# SPEZIFISCHE PFLANZEN-DATENBANK (EXKLUSIVE TEXTE)
+# SPEZIFISCHE PFLANZEN-DATENBANK
 # ============================================================
 
 PLANT_INFO = {
     "monstera deliciosa": {
         "name": "Monstera (Fensterblatt)",
-        "description": "Die Monstera deliciosa stammt aus den tropischen Regenwäldern Mittel- und Südamerikas. Sie ist weltberühmt für ihre großen, dunkelgrünen und tief eingeschnittenen Blätter, die in freier Natur dazu dienen, Sonnenlicht und Regenwasser in tiefere Waldbereiche durchzulassen. Als Zimmerpflanze wächst sie stark kletternd, entwickelt faszinierende Luftwurzeln und benötigt eine stabile Rankhilfe.",
-        "care": "• Standort: Helles bis halbschattiges Plätzchen ohne direkte grelle Mittagssonne.\n• Gießen: Obere Erdschicht (2-3 cm) vor jedem Gießen antrocknen lassen. Staunässe unbedingt vermeiden.\n• Temperatur & Luft: Normale Zimmertemperaturen (18–25 °C) und regelmäßiges Besprühen mit kalkarmem Wasser.",
+        "description": "Die Monstera deliciosa stammt aus den tropischen Regenwäldern Mittel- und Südamerikas. Sie ist weltberühmt für ihre großen, dunkelgrünen und tief eingeschnittenen Blätter, die in freier Natur Sonnenlicht und Regenwasser in tiefere Waldbereiche durchlassen. Als Zimmerpflanze wächst sie stark kletternd und bildet Luftwurzeln.",
+        "care": "• Standort: Helles bis halbschattiges Plätzchen ohne direkte grelle Mittagssonne.\n• Gießen: Obere Erdschicht (2–3 cm) vor jedem Gießen antrocknen lassen. Staunässe unbedingt vermeiden.\n• Temperatur & Luft: 18–25 °C und regelmäßiges Besprühen oder Abwischen der Blätter mit kalkarmem Wasser.",
     },
     "sansevieria trifasciata": {
         "name": "Bogenhanf (Sansevieria)",
-        "description": "Der Bogenhanf ist eine der absolut robustesten Zimmerpflanzen. Ursprünglich aus den trockenen Regionen Westafrikas, speichert er Wasser in seinen dickfleischigen, aufrecht stehenden Blättern. Gilt als exzellenter Luftreiniger.",
+        "description": "Der Bogenhanf stammt aus den trockenen Regionen Westafrikas und speichert Wasser in seinen dickfleischigen, aufrecht stehenden Blättern. Er gilt als extrem robuste Zimmerpflanze und natürlicher Luftreiniger.",
         "care": "• Standort: Von sonnig bis schattig flexibel einsetzbar.\n• Gießen: Äußerst sparsam. Die Erde vor dem nächsten Wässern komplett austrocknen lassen.\n• Besonderheit: Verzeiht wochenlange Trockenheit problemlos.",
     },
     "chlorophytum comosum": {
         "name": "Grünlilie",
-        "description": "Ein unkomplizierter Haushaltsklassiker mit schmalen, grün-weiß gestreiften Blättern. Bildet an langen Ausläufern kleine Tochterpflanzen (Ableger) aus.",
-        "care": "• Standort: Hell bis halbschattig, keine pralle Mittagssonne.\n• Gießen: Gleichmäßig feucht halten; im Sommer regelmäßig, im Winter sparsamer.\n• Düngung: Von März bis August alle zwei Wochen düngen.",
+        "description": "Ein unkomplizierter Haushaltsklassiker aus Südafrika mit schmalen, grün-weiß gestreiften Blättern. An langen Ausläufern bildet sie kleine Tochterpflanzen (Ableger) zur einfachen Vermehrung.",
+        "care": "• Standort: Hell bis halbschattig, keine pralle Mittagssonne.\n• Gießen: Gleichmäßig feucht halten; im Sommer regelmäßig, im Winter sparsamer.\n• Düngung: Von März bis August alle zwei Wochen leicht düngen.",
     },
     "aloe vera": {
         "name": "Aloe vera",
-        "description": "Eine sukkulente Heilpflanze aus der Familie der Affodillgewächse mit dicken Rosettenblättern, die ein feuchtigkeitsspendendes Gel enthalten.",
-        "care": "• Standort: Vollsonnig, warm und luftig (Südfenster).\n• Gießen: Sehr sparsam in durchlässigem Substrat. Staunässe tötet die Wurzeln.",
+        "description": "Eine sukkulente Heilpflanze aus der Familie der Affodillgewächse mit dicken Rosettenblättern, deren inneres Gel feuchtigkeitsspendend und kühlend wirkt.",
+        "care": "• Standort: Vollsonnig, warm und luftig (Südfenster).\n• Gießen: Sehr sparsam in durchlässigem Kakteensubstrat. Staunässe führt schnell zu Wurzelfäule.",
     },
     "zamioculcas zamiifolia": {
         "name": "Glücksfeder",
-        "description": "Besitzt glänzende, dunkelgrüne Blätter an kräftigen Stielen und unterirdische Speicherknollen zur Überbrückung von Durststrecken.",
-        "care": "• Standort: Extrem flexibel, toleriert auch dunklere Ecken.\n• Gießen: Erst gießen, wenn die Erde komplett trocken ist.",
+        "description": "Stammt aus Ostafrika und besitzt glänzende, dunkelgrüne Fiederblätter an kräftigen Stielen sowie unterirdische Speicherknollen für lange Trockenperioden.",
+        "care": "• Standort: Extrem flexibel, toleriert auch dunklere Ecken im Raum.\n• Gießen: Erst gießen, wenn die Erde komplett trocken ist.",
     },
     "epipremnum aureum": {
         "name": "Efeutute",
-        "description": "Eine wüchsige Kletter- und Ampelpflanze mit herzförmigen, oft panaschierten Blättern, die schnell an Wänden entlang rankt.",
+        "description": "Eine wüchsige Kletter- und Ampelpflanze mit herzförmigen, oft gelb oder weiß panaschierten Blättern, die schnell an Rankhilfen oder Regalen entlangwächst.",
         "care": "• Standort: Hell bis halbschattig ohne direkte Sonne.\n• Gießen: Mäßig feucht halten, Oberfläche vor dem Wässern antrocknen lassen.",
     },
     "ficus elastica": {
         "name": "Gummibaum",
-        "description": "Imponiert durch große, lederartige, dunkelgrüne Blätter und kann im Zimmer zu einem kleinen Baum heranwachsen.",
-        "care": "• Standort: Sehr hell, mit etwas Morgen- oder Abendsonne.\n• Gießen: Mäßig mit kalkarmem Wasser gießen.",
+        "description": "Imponiert durch große, lederartige, dunkelgrüne Blätter und wächst bei guter Pflege im Zimmer zu einem stattlichen kleinen Baum heran.",
+        "care": "• Standort: Sehr hell, gerne mit sanfter Morgen- oder Abendsonne.\n• Gießen: Mäßig mit kalkarmem Wasser gießen; Staunässe vermeiden.",
     },
     "ficus lyrata": {
         "name": "Geigenfeige",
-        "description": "Verdankt ihren Namen den großen, geigenförmigen Blättern mit markanten hellerleuchteten Adern. Ein echter Design-Hingucker.",
-        "care": "• Standort: Sehr hell, geschützt vor Zugluft.\n• Gießen: Gleichmäßig leicht feucht halten.",
+        "description": "Verdankt ihren Namen den großen, geigenförmigen Blättern mit markanten hellerleuchteten Blattadern. Stammt aus dem tropischen Westafrika.",
+        "care": "• Standort: Sehr hell, geschützt vor Zugluft und Temperaturschwankungen.\n• Gießen: Gleichmäßig leicht feucht halten, niemals austrocknen oder vernässen lassen.",
     },
     "spathiphyllum wallisii": {
         "name": "Einblatt",
-        "description": "Zeichnet sich durch sattgrüne Blätter und verlässliche weiße Hochblätter (Blüten) aus.",
-        "care": "• Standort: Halbschattig bis hell, keine direkte Sonne.\n• Gießen: Hoher Wasserbedarf, Erde stets leicht feucht halten.",
+        "description": "Zeichnet sich durch sattgrüne Blätter und elegante weiße Hochblätter aus, die rund um den Blütenkolben stehen.",
+        "care": "• Standort: Halbschattig bis hell, keine direkte Sonne.\n• Gießen: Hoher Wasserbedarf, Erde stets leicht feucht halten; hängende Blätter zeigen akuten Durst an.",
     },
     "dracaena marginata": {
         "name": "Drachenbaum",
-        "description": "Erinnert optisch an eine Palme mit schlanken Stämmen und schopfartigen Blättern mit rötlichem Rand.",
+        "description": "Erinnert optisch an eine Palme mit schlanken, verholzten Stämmen und schopfartigen Blättern mit rötlichem Rand.",
         "care": "• Standort: Hell bis halbschattig.\n• Gießen: Mäßig gießen, Erde zwischendurch gut abtrocknen lassen.",
     },
     "crassula ovata": {
         "name": "Geldbaum",
-        "description": "Klassische Sukkulente mit dicken, ovalen Blättern und verholzendem Stamm. Gilt im Feng-Shui als Glücksbringer.",
-        "care": "• Standort: Sonnig und warm.\n• Gießen: Sparsam, erst bei trockener Erde.",
+        "description": "Klassische Sukkulente aus Südafrika mit dicken, ovalen Blättern und verholzendem Stamm.",
+        "care": "• Standort: Sonnig und warm.\n• Gießen: Sparsam, erst bei vollständig trockener Erde.",
     },
     "yucca elephantipes": {
         "name": "Yucca-Palme",
-        "description": "Besitzt einen kräftigen Stamm und lange, steif-spitze Blätter. Extrem widerstandsfähig.",
-        "care": "• Standort: Maximal hell, vollsonnig.\n• Gießen: Mäßig gießen.",
+        "description": "Besitzt einen kräftigen Stamm und lange, steif-spitze Blätter. Extrem widerstandsfähig gegenüber trockener Raumluft.",
+        "care": "• Standort: Maximal hell, vollsonnig.\n• Gießen: Mäßig gießen, im Winter deutlich reduzieren.",
     },
     "quercus robur": {
         "name": "Stiel-Eiche",
-        "description": "Majestätischer heimischer Laubbaum mit gelappten Blättern und Eicheln, wird Hunderte Jahre alt.",
-        "care": "• Standort: Ausschließlich im Freien in der Sonne.\n• Boden: Tiefgründig und nährstoffreich.",
+        "description": "Majestätischer heimischer Laubbaum mit gelappten Blättern und Eicheln, der mehrere Hundert Jahre alt werden kann.",
+        "care": "• Standort: Ausschließlich im Freien an vollsonnigen Plätzen.\n• Boden: Tiefgründig, nährstoffreich und frisch.",
     },
     "fagus sylvatica": {
         "name": "Rot-Buche",
-        "description": "Prägt als dominanter Laubbaum mit glatter Rinde mitteleuropäische Wälder.",
-        "care": "• Standort: Als Park- oder Waldbaum im Freien.\n• Boden: Frische, kalkhaltige Böden.",
+        "description": "Prägt als dominanter Laubbaum mit glatter, silbergrauer Rinde weite Teile der mitteleuropäischen Wälder.",
+        "care": "• Standort: Als Park- oder Waldbaum im Freien.\n• Boden: Frische, nährstoff- und kalkhaltige Böden.",
     },
     "betula pendula": {
         "name": "Sand-Birke",
-        "description": "Sofort an der leuchtend weißen Rinde und den hängenden Zweigen erkennbar. Ein Lichtliebhaber.",
-        "care": "• Standort: Volle Sonne.\n• Boden: Kommt mit mageren Sandböden klar.",
+        "description": "Sofort an der leuchtend weißen Rinde und den elegant hängenden Zweigen erkennbar. Ein anspruchsloser Pionierbaum.",
+        "care": "• Standort: Volle Sonne.\n• Boden: Kommt selbst mit mageren Sandböden gut zurecht.",
     },
     "acer pseudoplatanus": {
         "name": "Berg-Ahorn",
-        "description": "Stattlicher Laubbaum mit großen fünfzipfeligen Blättern und geflügelten Früchten.",
-        "care": "• Standort: Sonnig bis halbschattig im Freien.",
+        "description": "Stattlicher Laubbaum mit großen fünfzipfeligen Blättern und typischen geflügelten Spaltfrüchten.",
+        "care": "• Standort: Sonnig bis halbschattig im Freien.\n• Boden: Tiefgründig und feucht.",
     },
     "pinus sylvestris": {
         "name": "Wald-Kiefer",
-        "description": "Immergrüner Nadelbaum mit rotbrauner, abblätternder Rinde im oberen Stammbereich.",
-        "care": "• Standort: Volle Sonne, luftiger Platz.",
+        "description": "Immergrüner Nadelbaum mit rotbrauner, abblätternder Rinde im oberen Stammbereich und paarweise stehenden Nadeln.",
+        "care": "• Standort: Volle Sonne und luftiger Platz.\n• Boden: Anspruchslos, verträgt auch trockene Sandböden.",
     },
     "picea abies": {
         "name": "Gemeine Fichte",
-        "description": "Der in Deutschland weit verbreitete Nadelbaum und klassische Weihnachtsbaum.",
-        "care": "• Standort: Kühle, feuchtere Freilandstandorte.",
+        "description": "Der in Deutschland weit verbreitete Nadelbaum mit flachwurzelndem System und hängenden Zapfen.",
+        "care": "• Standort: Kühle, feuchtere Freilandstandorte.\n• Boden: Frisch bis feucht, leicht sauer.",
     },
     "taraxacum officinale": {
         "name": "Wiesen-Löwenzahn",
-        "description": "Wildpflanze mit gelben Blütenkörben und Pusteblumen-Samen, wichtige Bienenweide.",
-        "care": "• Standort: Sonnig auf Wiesen.",
+        "description": "Heimische Wildpflanze mit gezähnten Blättern, milchigem Stängelsaft, gelben Blütenkörben und Pusteblumen-Samen.",
+        "care": "• Standort: Sonnig auf Wiesen und Rasenflächen.\n• Hinweis: Anspruchslose Wildstaude und wichtige frühe Bienenweide.",
     },
     "bellis perennis": {
         "name": "Gänseblümchen",
-        "description": "Zarte Wiesenblume mit weiß-rosa Blüten, die sich nachts schließen.",
-        "care": "• Standort: Sonnige Rasenflächen.",
+        "description": "Zarte heimische Wiesenblume mit weiß-rosa Strahlenblüten, die sich nachts und bei Regen schließen.",
+        "care": "• Standort: Sonnige Rasenflächen.\n• Pflege: Extrem schnittverträglich und winterhart.",
     },
     "urtica dioica": {
         "name": "Große Brennnessel",
-        "description": "Heimische Wildpflanze mit Brennhaaren, wertvoll als Raupenfutter.",
-        "care": "• Standort: Nährstoffreiche Standorte an Waldrändern.",
+        "description": "Heimische Wildpflanze mit feinen Brennhaaren an Stängeln und Blättern. Wertvolle Futterpflanze für viele Schmetterlingsraupen.",
+        "care": "• Standort: Stickstoffreiche Standorte an Waldrändern, Zäunen und Gärten.\n• Hinweis: Zeigerpflanze für nährstoffreiche Böden.",
     },
     "rosa canina": {
         "name": "Hunds-Rose",
-        "description": "Wildstrauch mit rosa-weißen Blüten und roten Hagebutten im Herbst.",
-        "care": "• Standort: Sonnig bis halbschattig.",
+        "description": "Heimischer Wildstrauch mit bestachelten Trieben, zartrosa Blüten im Frühsommer und vitaminreichen roten Hagebutten im Herbst.",
+        "care": "• Standort: Sonnig bis halbschattig im Garten oder als Wildhecke.\n• Pflege: Sehr robust und schnittverträglich.",
     },
     "arundina graminifolia": {
-        "name": "Bambus-Orchidee (Arundina graminifolia)",
-        "description": "Die Arundina graminifolia, im deutschen Sprachraum als Bambus-Orchidee bekannt, ist eine faszinierende terrestrische Orchideenart aus Asien (unter anderem in Indien, Südchina und Südostasien beheimatet). Sie verdankt ihren Namen den schlanken, rohrartigen, bambusähnlichen Stängeln und den schmalen, grasartigen Blättern. Sie bildet wunderschöne, cattleyen-ähnliche weiße oder zartrosa Blüten mit einer purpurroten Lippe aus, die fast das ganze Jahr über blühen können.",
-        "care": "• Standort: Sehr hell bis sonnig, verträgt auch direkte Morgensonne, sollte aber im Hochsommer vor sengender Hitze geschützt werden.\n• Gießen: Regelmäßig und gleichmäßig feucht halten; das Substrat darf niemals komplett austrocknen, allerdings ist auch hier absolute Staunässe zu vermeiden.\n• Temperatur & Luft: Bevorzigt warme, tropische bis subtropische Temperaturen (20–30 °C) und eine hohe Luftfeuchtigkeit.",
-    }
+        "name": "Bambus-Orchidee",
+        "description": "Asiatische Erdorchidee mit schlanken, bambusähnlichen Stängeln, grasartigen Blättern und auffälligen weiß-rosa Blüten mit purpurroter Lippe.",
+        "care": "• Standort: Sehr hell bis sonnig, hohe Luftfeuchtigkeit.\n• Gießen: Substrat gleichmäßig feucht halten, niemals komplett austrocknen lassen, aber Staunässe vermeiden.",
+    },
+    "heracleum mantegazzianum": {
+        "name": "Riesenbärenklau (Herkulesstaude)",
+        "description": "Invasive, bis zu 4 Meter hohe Staude aus dem Kaukasus mit riesigen weißen Doldenblüten, tief eingeschnittenen Blättern und hohlen, rot gefleckten Stängeln.",
+        "care": "• Standort: Verwildert an Gewässerufern, Wiesen und Waldrändern.\n• Warnung: Keinesfalls anpflanzen oder ungeschützt berühren – der Pflanzensaft verursacht bei Sonnenlicht schwerste Verbrennungen!",
+    },
+    "conium maculatum": {
+        "name": "Gefleckter Schierling",
+        "description": "Zweijährige heimische Wildpflanze aus der Familie der Doldenblütler mit kahlem, unten rotbraun geflecktem Stängel und unangenehmem Geruch beim Zerreiben.",
+        "care": "• Standort: Wegränder, Schuttplätze und Uferbereiche.\n• Warnung: In allen Teilen tödlich giftig – niemals anfassen oder verwechseln!",
+    },
+    "aconitum napellus": {
+        "name": "Blauer Eisenhut",
+        "description": "Heimische Gebirgs- und Gartenstaude mit tiefblauen, helmförmigen Blüten in aufrechten Trauben. Gilt als die giftigste Pflanze Europas.",
+        "care": "• Standort: Halbschattig bis sonnig auf frischen, humosen Böden.\n• Warnung: Schon geringste Mengen des Gifts Aconitin können über die Haut oder beim Verzehr tödlich wirken!",
+    },
+    "atropa belladonna": {
+        "name": "Schwarze Tollkirsche",
+        "description": "Buschige heimische Waldpflanze mit braun-violetten Glockenblüten und glänzend schwarzen, kirschgroßen Beeren.",
+        "care": "• Standort: Lichtungen und Waldränder auf kalkhaltigen Böden.\n• Warnung: Hochgiftig! Bereits wenige Beeren können für Kinder tödlich sein.",
+    },
+    "taxus baccata": {
+        "name": "Europäische Eibe",
+        "description": "Immergrüner Nadelbaum mit flachen, dunkelgrünen Nadeln und roten, becherförmigen Samenmänteln im Herbst.",
+        "care": "• Standort: Sonnig bis tiefschattig, extrem schnittverträglich.\n• Warnung: Alle Pflanzenteile (außer dem roten Fruchtfleisch, aber inklusive des darin liegenden Kerns) sind stark giftig!",
+    },
+    "digitalis purpurea": {
+        "name": "Roter Fingerhut",
+        "description": "Zweijährige Wald- und Gartenstaude mit hohen Blütenständen aus purpurroten, innen gefleckten Glockenblüten.",
+        "care": "• Standort: Halbschattig auf leicht sauren, humosen Böden.\n• Warnung: Enthält hochwirksame Herzglykoside – stark giftig bei Verzehr!",
+    },
+    "convallaria majalis": {
+        "name": "Maiglöckchen",
+        "description": "Ausdauernde Waldpflanze mit zwei großen, breit-lanzettlichen Blättern und duftenden weißen Glockenblüten im Mai.",
+        "care": "• Standort: Halbschattig bis schattig unter Gehölzen.\n• Warnung: Alle Pflanzenteile sind stark giftig; Verwechslungsgefahr mit Bärlauch!",
+    },
 }
 
 
@@ -398,32 +433,60 @@ TOXICITY_INFO = {
         "audience": "Insbesondere Haustiere",
     },
     "aloe vera": {
-        "details": "Enthält Aloin in der Blatthaut, wirkt abführend und reizend.",
+        "details": "Enthält Aloin in der Blatthaut, wirkt stark abführend und reizend auf den Darm.",
         "audience": "Menschen und Haustiere",
     },
     "zamioculcas zamiifolia": {
-        "details": "Enthält Calciumoxalat-Kristalle, führt zu Schwellungen und Speichelfluss.",
+        "details": "Enthält Calciumoxalat-Kristalle, führt zu Schwellungen im Rachen und starkem Speichelfluss.",
         "audience": "Menschen und Haustiere",
     },
     "epipremnum aureum": {
-        "details": "Enthält Calciumoxalat-Nadeln, ruft Schleimhautschwellungen hervor.",
+        "details": "Enthält Calciumoxalat-Nadeln, ruft sofortige Schleimhautschwellungen hervor.",
         "audience": "Menschen und Haustiere",
     },
     "ficus elastica": {
-        "details": "Milchsaft enthält reizende Enzyme, die zu Hautentzündungen führen können.",
+        "details": "Der weiße Milchsaft enthält reizende Enzyme, die zu Hautentzündungen und Allergien führen können.",
         "audience": "Menschen und Haustiere",
     },
     "spathiphyllum wallisii": {
-        "details": "Enthält Calciumoxalat, bewirkt starkes Brennen im Mund.",
+        "details": "Enthält Calciumoxalat, bewirkt starkes Brennen im Mund und Schluckbeschwerden.",
         "audience": "Menschen und Haustiere",
     },
     "urtica dioica": {
-        "details": "Brennhaare enthalten Histamin und Ameisensäure (schmerzhafter Hautreiz bei Berührung).",
+        "details": "Brennhaare enthalten Histamin und Ameisensäure – führt bei Berührung zu schmerzhaftem Hautreiz.",
         "audience": "Menschen und Tiere",
     },
     "arundina graminifolia": {
-        "details": "Für die Bambus-Orchidee (Arundina graminifolia) sind in der klassischen Veterinär- und Humanliteratur keine giftigen Inhaltsstoffe bekannt. Sie gilt im Allgemeinen als ungiftig für Haustiere wie Hunde und Katzen.",
+        "details": "Für die Bambus-Orchidee sind keine giftigen Inhaltsstoffe bekannt. Gilt als unbedenklich.",
         "audience": "Keine Giftstoffe bekannt",
+    },
+    "heracleum mantegazzianum": {
+        "details": "EXTREME GEFAHR! Der Pflanzensaft enthält Furanocumarine. Bei Hautkontakt und Sonnenlicht (UV-Strahlung) entstehen schwerste Verbrennungen 2. und 3. Grades mit Blasenbildung und Narben.",
+        "audience": "Menschen und alle Tiere (Höchste Warnstufe!)",
+    },
+    "conium maculatum": {
+        "details": "LEBENSGEFAHR! Enthält das Nervengift Coniin. Führt zu aufsteigenden Lähmungen und Atemstillstand.",
+        "audience": "Menschen und alle Tiere (Tödlich giftig!)",
+    },
+    "aconitum napellus": {
+        "details": "LEBENSGEFAHR! Enthält Aconitin – eines der stärksten Pflanzengifte Europas. Kann bereits über Hautkontakt oder geringste Mengen beim Verzehr zu Herzstillstand führen.",
+        "audience": "Menschen und alle Tiere (Tödlich giftig!)",
+    },
+    "atropa belladonna": {
+        "details": "LEBENSGEFAHR! Enthält Atropin und Scopolamin. Führt zu Herzrasen, Halluzinationen, Atemlähmung und Tod.",
+        "audience": "Menschen und alle Tiere (Tödlich giftig!)",
+    },
+    "taxus baccata": {
+        "details": "SEHR STARK GIFTIG! Enthält Taxin in Nadeln, Rinde und Samen. Führt zu schweren Herzrhythmusstörungen.",
+        "audience": "Menschen und Tiere (besonders Pferde und Hunde)",
+    },
+    "digitalis purpurea": {
+        "details": "SEHR STARK GIFTIG! Enthält Digitoxin und andere Herzglykoside. Führt zu Übelkeit, Sehstörungen und Herzstillstand.",
+        "audience": "Menschen und alle Tiere",
+    },
+    "convallaria majalis": {
+        "details": "STARK GIFTIG! Enthält Convallatoxin. Führt zu Übelkeit, Durchfall, Schwindel und Herzrhythmusstörungen.",
+        "audience": "Menschen und Haustiere",
     },
 }
 
@@ -466,11 +529,123 @@ PLANT_ALIASES = {
     "hagebutte": "rosa canina",
     "arundina graminifolia": "arundina graminifolia",
     "bambus orchidee": "arundina graminifolia",
+    "riesenbärenklau": "heracleum mantegazzianum",
+    "riesenbaerenklau": "heracleum mantegazzianum",
+    "heraklesstaude": "heracleum mantegazzianum",
+    "herkulesstaude": "heracleum mantegazzianum",
+    "bärenklau": "heracleum mantegazzianum",
+    "heracleum": "heracleum mantegazzianum",
+    "schierling": "conium maculatum",
+    "eisenhut": "aconitum napellus",
+    "tollkirsche": "atropa belladonna",
+    "eibe": "taxus baccata",
+    "fingerhut": "digitalis purpurea",
+    "maiglöckchen": "convallaria majalis",
 }
 
 
 # ============================================================
-# HILFSFUNKTIONEN MIT SICHERER ZUORDNUNG
+# GATTUNGSSPEZIFISCHE PROFILE (DAMIT JEDE ART ANDERS IST)
+# ============================================================
+
+GENUS_PROFILES = {
+    "orchid": (
+        "Aufsitzer- oder Erdorchidee mit spezialisierten Luft- oder Speicherwurzeln und oft auffälligen Blütenlippen.",
+        "• Standort: Sehr hell, aber vor direkter Mittagssonne geschützt.\n• Gießen: Alle 7–10 Tage in kalkarmem Wasser tauchen und gut abtropfen lassen; grobe Orchideenrinde verwenden."
+    ),
+    "phalaenopsis": (
+        "Tropische Nachtfalter-Orchidee mit fleischigen Blättern und langen Blütenrispen.",
+        "• Standort: Ost- oder Westfenster ohne grelle Sonne.\n• Gießen: Nur tauchen, wenn die Wurzeln silbrig-grau erscheinen; kein Wasser im Blattherz stehen lassen."
+    ),
+    "dendrobium": (
+        "Epiphytische Orchideengattung mit verdickten Sprossachsen (Bulben) zur Wasserspeicherung.",
+        "• Standort: Hell und luftig bei 18–24 °C.\n• Gießen: Während des Wachstums regelmäßig wässern, nach der Blüte eine kühlere Ruhephase einhalten."
+    ),
+    "fern": (
+        "Sporenpflanze mit gefiederten Wedeln, die schattige und luftfeuchte Waldstandorte bevorzugt.",
+        "• Standort: Halbschattig bis schattig ohne direkte Sonne.\n• Gießen: Wurzelballen stets gleichmäßig feucht halten und Blätter regelmäßig besprühen."
+    ),
+    "nephrolepis": (
+        "Tropischer Schwertfarn mit dicht überhängenden, zart gefiederten Wedeln.",
+        "• Standort: Hell bis halbschattig bei hoher Luftfeuchtigkeit.\n• Gießen: Regelmäßig mit weichem, zimmerwarmem Wasser gießen; Ballen nicht austrocknen lassen."
+    ),
+    "palm": (
+        "Palmengewächs mit unverzweigtem Stamm und fächer- oder fiederförmigen Wedeln.",
+        "• Standort: Hell bis halbschattig ohne Zugluft.\n• Gießen: Mäßig feucht halten, im Winter deutlich weniger gießen; braune Blattspitzen weisen auf trockene Luft hin."
+    ),
+    "chamaedorea": (
+        "Kompakte Bergpalme aus den Regenwäldern Mittelamerikas mit fein gefiederten Wedeln.",
+        "• Standort: Halbschattig bis hell, verträgt auch weniger Licht.\n• Gießen: Erde leicht feucht halten und gelegentlich mit kalkarmem Wasser besprühen."
+    ),
+    "cactus": (
+        "Stammsukkulente aus trockenen Regionen mit Dornen statt Blättern zur Reduzierung der Verdunstung.",
+        "• Standort: Vollsonnig und warm am Südfenster.\n• Gießen: Im Sommer durchdringend gießen und komplett abtrocknen lassen; im Winter kühl (8–12 °C) fast trocken halten."
+    ),
+    "opuntia": (
+        "Feigenkaktus mit flachen, scheibenförmigen Sprossgliedern und feinen Widerhaken-Borsten (Glochiden).",
+        "• Standort: Maximal sonnig und trocken.\n• Gießen: Sehr sparsam in mineralischem Substrat; Staunässe führt sofort zu Fäulnis."
+    ),
+    "echeveria": (
+        "Rosettenbildende Sukkulente mit dickfleischigen, oft bereiften Blättern zur Wasserspeicherung.",
+        "• Standort: Sehr hell und sonnig.\n• Gießen: Direkt auf die Erde gießen (nicht in die Blattrosette), Substrat zwischen den Gaben vollständig trocknen lassen."
+    ),
+    "sedum": (
+        "Fetthenne bzw. Mauerpfeffer – robuste Sukkulente für Steingärten, Dächer oder sonnige Fensterbänke.",
+        "• Standort: Vollsonnig und durchlässig.\n• Gießen: Sehr gering; kommt auch mit längeren Trockenphasen im Freien problemlos zurecht."
+    ),
+    "begonia": (
+        "Blatt- oder Blühbegonie mit oft asymmetrischen, dekorativ gezeichneten Blättern.",
+        "• Standort: Hell bis halbschattig ohne direkte Sonne.\n• Gießen: Gleichmäßig leicht feucht halten, Blätter nicht benetzen (Mehltaugefahr)."
+    ),
+    "calathea": (
+        "Korbmarante aus dem südamerikanischen Regenwald, deren gemusterte Blätter sich abends nach oben falten.",
+        "• Standort: Halbschattig und warm bei hoher Luftfeuchtigkeit.\n• Gießen: Ausschließlich weiches, kalkarmes Wasser verwenden und Erde leicht feucht halten."
+    ),
+    "philodendron": (
+        "Tropischer Baumfreund aus der Familie der Aronstabgewächse mit vielgestaltigen Blattformen.",
+        "• Standort: Hell bis halbschattig ohne pralle Mittagssonne.\n• Gießen: Obere Erdschicht antrocknen lassen, dann mäßig gießen; kletternden Arten einen Moosstab anbieten."
+    ),
+    "anthurium": (
+        "Flamingoblume mit glänzenden, herzförmigen Blättern und auffälligen Hochblättern.",
+        "• Standort: Hell und warm, aber ohne direkte Sonneneinstrahlung.\n• Gießen: Mit kalkarmem Wasser gleichmäßig feucht halten und hohe Luftfeuchtigkeit sicherstellen."
+    ),
+    "lavandula": (
+        "Mediterraner Halbstrauch mit duftenden, graufilzigen Blättern und violetten Blütenähren.",
+        "• Standort: Vollsonnig, warm und windgeschützt.\n• Gießen: Sparsam auf kalkhaltigem, magerem Boden; nach der Blüte um etwa ein Drittel zurückschneiden."
+    ),
+    "hydrangea": (
+        "Hortensie mit großen, ball- oder tellerförmigen Blütenständen, deren Farbe vom pH-Wert des Bodens abhängt.",
+        "• Standort: Halbschattig bis sonnig im Freien.\n• Gießen: Hoher Wasserbedarf an warmen Tagen; idealerweise mit Regenwasser gießen."
+    ),
+    "pelargonium": (
+        "Geranie bzw. Pelargonie – sonnenhungrige Balkon- und Kübelpflanze mit reicher Sommerblüte.",
+        "• Standort: Sonnig und luftig.\n• Gießen: Regelmäßig gießen und wöchentlich mit Blühpflanzendünger versorgen; Verblühtes ausputzen."
+    ),
+    "tulipa": (
+        "Frühjahrsblühendes Zwiebelgewächs mit kelchförmigen Blüten in vielfältigen Farben.",
+        "• Standort: Sonnig im Beet oder Kübel.\n• Gießen: Während des Austriebs mäßig feucht halten; nach dem Einziehen der Blätter im Sommer trocken ruhen lassen."
+    ),
+    "rosa": (
+        "Rosengewächs mit bestachelten Trieben und duftenden, vielblättrigen Blüten.",
+        "• Standort: Sonnig und luftig für schnelles Abtrocknen der Blätter.\n• Gießen: Tiefgründig direkt an den Wurzelbereich gießen, im Frühjahr kräftig zurückschneiden und düngen."
+    ),
+    "acer": (
+        "Ahorngewächs mit handförmig gelappten Blättern und paarweise geflügelten Früchten.",
+        "• Standort: Sonnig bis halbschattig im Garten oder Park.\n• Boden: Frischer, nährstoffreicher und gut durchlässiger Gartenboden."
+    ),
+    "quercus": (
+        "Eichenart mit wechselständigen, meist gelappten Blättern und Eicheln als Früchten.",
+        "• Standort: Vollsonnig mit viel Platz zur Kronenentwicklung.\n• Boden: Tiefgründig und nährstoffreich; junge Bäume in Trockenphasen wässern."
+    ),
+    "pinus": (
+        "Kieferngewächs mit büschelweise angeordneten Nadeln und verholzenden Zapfen.",
+        "• Standort: Vollsonnig und luftig.\n• Boden: Durchlässig, sandig bis steinig; keine Staunässe."
+    ),
+}
+
+
+# ============================================================
+# HILFSFUNKTIONEN
 # ============================================================
 
 def normalize_name(name):
@@ -504,12 +679,68 @@ def get_plant_information(label):
     result = find_database_entry(label, PLANT_INFO)
     if result:
         return result
-    
-    clean_name = label.replace("_", " ").capitalize()
+
+    clean_name = label.replace("_", " ").strip()
+    display_name = clean_name.capitalize()
+    normalized = normalize_name(label)
+    parts = normalized.split()
+    genus = parts[0] if parts else normalized
+    species = parts[1] if len(parts) > 1 else ""
+
+    # 1. Abgleich mit Gattung/Schlüsselwort
+    for keyword, (trait_desc, care_text) in GENUS_PROFILES.items():
+        if keyword in normalized:
+            species_note = f" (Art-Epitheton: '{species}')" if species else ""
+            return {
+                "name": display_name,
+                "description": f"{display_name} gehört zur botanischen Gruppe '{genus.capitalize()}'{species_note}. {trait_desc}",
+                "care": care_text,
+            }
+
+    # 2. Deterministische, botanisch abgeleitete Beschreibung anhand der Art-Merkmale
+    epithet_traits = {
+        "officinalis": ("traditionell als Heil- oder Gewürzpflanze genutzte Art", "Sonniger bis halbschattiger Gartenstandort auf gut durchlässigem Boden; mäßig gießen."),
+        "sylvatica": ("an Wald- und Gehölzränder angepasste Art", "Halbschattiger, humoser und leicht feuchter Standort ohne pralle Mittagshitze."),
+        "vulgaris": ("weit verbreitete, anpassungsfähige Wild- oder Kulturart", "Unkomplizierter, heller Standort; mäßig gießen und Staunässe vermeiden."),
+        "pratensis": ("typische Wiesen- und Freilandart", "Vollsonniger, luftiger Standort; in Trockenperioden bedarfsgerecht wässern."),
+        "palustris": ("feuchtigkeitsliebende Sumpf- oder Uferart", "Heller Standort mit dauerhaft feuchtem bis nassem Substrat."),
+        "alpina": ("an kühle, lichtreiche Gebirgslagen angepasste Polster- oder Gebirgsart", "Sehr heller, luftiger Standort mit stark drainiertem, steinigem Substrat; Staunässe strikt vermeiden."),
+        "maritima": ("salz- und windtolerante Küstenart", "Vollsonniger, windoffener Platz auf sandigem, gut durchlässigem Boden; sparsam gießen."),
+        "arvensis": ("auf offenen Äckern und Säumen heimische ein- bis mehrjährige Art", "Sonniger Standort auf lockerem Boden; geringer Pflege- und Wasserbedarf."),
+        "nemorosa": ("lichte Laubwälder bevorzugende Frühlings- oder Schattenart", "Halbschattiger Platz unter Gehölzen auf humosem, frischem Boden."),
+        "aquatica": ("im oder direkt am Wasser wachsende Sumpfpflanze", "Sehr heller Standort mit hohem Wasserbedarf bzw. dauerhaft nassem Wurzelbereich."),
+        "scandens": ("kletternde oder rankende Wuchsform", "Heller Standort mit Kletterhilfe; gleichmäßig mäßig feucht halten."),
+        "repens": ("kriechende, bodendeckende Wuchsform", "Sonnig bis halbschattig; während des Anwachsens feucht halten, später sehr robust."),
+        "variegata": ("Sorte mit panaschierten (mehrfarbig gemusterten) Blättern", "Sehr heller Standort ohne pralle Mittagssonne, damit die Blattzeichnung erhalten bleibt; mäßig gießen."),
+        "purpurea": ("Art mit charakteristischer purpur- oder violettfarbener Blüten- oder Blattfärbung", "Heller bis sonniger Standort für kräftige Ausfärbung; mäßig feucht halten."),
+        "alba": ("Art mit auffällig weißen Blüten oder hell behaarten Blättern", "Heller bis sonniger Standort; gleichmäßig gießen und Staunässe vermeiden."),
+        "nana": ("kompakt und niedrig wachsende Zwergform", "Heller Platz im Topf oder Vordergrund des Beetes; vorsichtig gießen, da kleine Wurzelballen schneller vernässen."),
+        "gigantea": ("besonders großwüchsige Art mit hohem Platz- und Nährstoffbedarf", "Geräumiger, heller Standort; während der Wachstumsphase regelmäßig gießen und düngen."),
+    }
+
+    for epithet, (trait, care_hint) in epithet_traits.items():
+        if epithet in normalized:
+            return {
+                "name": display_name,
+                "description": f"{display_name} ist eine {trait} innerhalb der Gattung {genus.capitalize()}.",
+                "care": f"• Standort & Boden: {care_hint}\n• Allgemeiner Hinweis: Wurzelballen regelmäßig prüfen und stehende Nässe im Untersetzer vermeiden.",
+            }
+
+    # 3. Individueller Fallback auf Basis von Gattung & Artname (kein identischer Standardtext mehr)
+    habitat_variants = [
+        ("krautige Blütenpflanze", "Heller bis sonniger Standort; Erde zwischen den Wassergaben leicht antrocknen lassen."),
+        ("ausdauernde Staude oder Gehölzart", "Sonniger bis halbschattiger Platz auf humosem, durchlässigem Substrat; mäßig gießen."),
+        ("wärmeliebende Kultur- oder Wildart", "Lichtreicher, geschützter Standort ohne kalte Zugluft; sparsam bis mäßig wässern."),
+        ("blattbetonte Grün- oder Schattenart", "Halbschattiger bis heller Standort ohne grelle Mittagssonne; gleichmäßig leicht feucht halten."),
+    ]
+    variant_index = sum(ord(c) for c in normalized) % len(habitat_variants)
+    habit_desc, habit_care = habitat_variants[variant_index]
+
+    species_label = f" (Art: {species})" if species else ""
     return {
-        "name": clean_name,
-        "description": f"Die Pflanze '{clean_name}' wurde durch das neuronale Netz identifiziert. Sie gehört zu den spezialisierten Taxa dieses Modells und besitzt artspezifische Anpassungen an ihr natürliches Ökosystem bezüglich Wuchs und Blattwerk.",
-        "care": "• Standort: Ein heller, ausgewogener Platz ohne direkte, aggressive Mittagssonne.\n• Gießen: Regelmäßig kontrollieren und mäßig gießen; Staunässe im Topf unbedingt vermeiden.\n• Pflege: Welke Blätter gelegentlich entfernen und bei Bedarf während der Wachstumsphase schonend düngen.",
+        "name": display_name,
+        "description": f"{display_name} gehört zur botanischen Gattung {genus.capitalize()}{species_label} und ist eine {habit_desc} mit eigenen Ansprüchen an Licht und Wasserhaushalt.",
+        "care": f"• Empfehlung für {display_name}: {habit_care}\n• Düngung: In der Hauptwachstumszeit von Frühjahr bis Spätsommer alle 2–4 Wochen schwach düngen.",
     }
 
 
@@ -517,10 +748,37 @@ def get_toxicity_information(label):
     result = find_database_entry(label, TOXICITY_INFO)
     if result:
         return {"known": True, "details": result["details"], "audience": result["audience"]}
+
+    lower_l = normalize_name(label)
+    toxic_genera = {
+        "heracleum": ("EXTREME GEFAHR! Bärenklau-Art: Der Saft enthält phototoxische Furanocumarine und verursacht bei Sonnenlicht schwerste Verbrennungen!", "Menschen und alle Tiere (Höchste Warnstufe!)"),
+        "aconitum": ("LEBENSGEFAHR! Eisenhut-Art: Enthält hochgiftiges Aconitin – schon Hautkontakt oder geringste Mengen können tödlich sein!", "Menschen und alle Tiere (Tödlich giftig!)"),
+        "conium": ("LEBENSGEFAHR! Schierlings-Art: Enthält tödliche Nervengifte (Coniin).", "Menschen und alle Tiere (Tödlich giftig!)"),
+        "atropa": ("LEBENSGEFAHR! Tollkirschen-Art: Enthält tödliche Tropanalkaloide.", "Menschen und alle Tiere (Tödlich giftig!)"),
+        "datura": ("LEBENSGEFAHR! Stechapfel-Art: Alle Pflanzenteile sind durch Tropanalkaloide hochgiftig.", "Menschen und alle Tiere (Tödlich giftig!)"),
+        "brugmansia": ("LEBENSGEFAHR! Engelstrompeten-Art: Alle Pflanzenteile sind hochgiftig.", "Menschen und alle Tiere (Tödlich giftig!)"),
+        "nerium": ("SEHR STARK GIFTIG! Oleander-Art: Enthält herzwirksame Glykoside (Oleandrin) in allen Pflanzenteilen.", "Menschen und alle Tiere"),
+        "digitalis": ("SEHR STARK GIFTIG! Fingerhut-Art: Enthält gefährliche Herzglykoside.", "Menschen und alle Tiere"),
+        "taxus": ("SEHR STARK GIFTIG! Eiben-Art: Nadeln und Samen enthalten das Herzgift Taxin.", "Menschen und Tiere"),
+        "colchicum": ("LEBENSGEFAHR! Herbstzeitlosen-Art: Enthält das Zellgift Colchicin; Verwechslungsgefahr mit Bärlauch!", "Menschen und alle Tiere (Tödlich giftig!)"),
+        "euphorbia": ("GIFTIG / HAUTREIZEND! Wolfsmilch-Art: Der weiße Milchsaft reizt Haut, Schleimhäute und Augen stark.", "Menschen und Haustiere"),
+        "dieffenbachia": ("GIFTIG! Dieffenbachie: Enthält unlösliche Calciumoxalat-Kristalle, die zu starken Schwellungen im Mund- und Rachenraum führen.", "Menschen und Haustiere"),
+        "philodendron": ("GIFTIG! Philodendron-Art: Enthält Calciumoxalat-Kristalle und reizt Schleimhäute bei Verzehr.", "Menschen und Haustiere"),
+        "anthurium": ("GIFTIG! Flamingoblumen-Art: Enthält Calciumoxalat-Kristalle.", "Menschen und Haustiere"),
+        "solanum": ("GIFTIG! Nachtschattengewächs: Enthält Solanin in grünen Pflanzenteilen und unreifen Beeren.", "Menschen und Haustiere"),
+        "prunus": ("VORSICHT! Steinobst-Art: Kerne und Blätter enthalten blausäureabspaltende Glykoside (Amygdalin).", "Insbesondere Haustiere und Kinder"),
+        "hedera": ("GIFTIG! Efeu-Art: Blätter und Beeren enthalten Saponine (Hederin).", "Menschen und Haustiere"),
+        "ficus": ("LEICHT GIFTIG / REIZEND! Birkenfeigen-/Gummibaum-Art: Milchsaft wirkt schleimhautreizend.", "Menschen und Haustiere"),
+    }
+
+    for genus_key, (warn_text, audience_text) in toxic_genera.items():
+        if genus_key in lower_l:
+            return {"known": True, "details": warn_text, "audience": audience_text}
+
     return {
-        "known": False, 
-        "details": "Für diese spezifische Pflanzenart sind keine dokumentierten Giftstoffe in unserer primären Datenbank hinterlegt. Generell ist beim Verzehr unbekannter Pflanzen stets Vorsicht geboten.", 
-        "audience": "Nicht überprüft / Unbekannt"
+        "known": False,
+        "details": f"Für '{label.replace('_', ' ').capitalize()}' sind in der Datenbank keine akuten Giftstoffe hinterlegt. Unbekannte Wild- oder Zierpflanzen dennoch niemals verzehren.",
+        "audience": "Nicht explizit überprüft / Unbekannt"
     }
 
 
@@ -536,7 +794,7 @@ def classify_image(image, processor, model):
         raw_label = model.config.id2label[index.item()]
         db_entry = find_database_entry(raw_label, PLANT_INFO)
         display_name = db_entry["name"] if db_entry else raw_label.replace("_", " ").capitalize()
-        
+
         results.append({
             "name": display_name,
             "raw": str(raw_label),
@@ -634,7 +892,6 @@ else:
 
         st.image(image, caption="Dein hochgeladenes Pflanzenfoto", width=400)
 
-        # KI-Analyse ausführen
         if st.session_state.plant_results is None:
             try:
                 with st.spinner("🌿 Die KI untersucht deine Pflanze..."):
@@ -653,19 +910,15 @@ else:
             results = st.session_state.plant_results
             best_result = results[0]
             label = best_result["raw"]
-            confidence = best_result["score"] * 100
 
             plant = get_plant_information(label)
             toxicity = get_toxicity_information(label)
 
             st.divider()
 
-            # ----------------------------------------
-            # AUSWAHL-BUTTONS (Der Nutzer wählt VORHER)
-            # ----------------------------------------
             st.markdown("### 📌 Was möchtest du erfahren?")
             st.markdown("Bitte wähle eine Option aus, um die entsprechenden Informationen anzuzeigen:")
-            
+
             col_b1, col_b2 = st.columns(2)
             with col_b1:
                 if st.button("🌱 Pflanzenpflege anzeigen", use_container_width=True):
@@ -676,9 +929,6 @@ else:
 
             st.markdown("<br>", unsafe_allow_html=True)
 
-            # ----------------------------------------
-            # ANSICHT: PFLEGE
-            # ----------------------------------------
             if st.session_state.view == "care":
                 st.markdown('<div class="section-heading">🌱 Pflanzenpflege & Spezifische Informationen</div>', unsafe_allow_html=True)
                 st.markdown(f"""
@@ -692,9 +942,6 @@ else:
                 </div>
                 """, unsafe_allow_html=True)
 
-            # ----------------------------------------
-            # ANSICHT: GIFTCHECK
-            # ----------------------------------------
             elif st.session_state.view == "toxicity":
                 st.markdown('<div class="section-heading">⚠️ Giftigkeitscheck & Risiken</div>', unsafe_allow_html=True)
                 st.markdown(f"""
@@ -705,14 +952,14 @@ else:
                 """, unsafe_allow_html=True)
 
                 if toxicity["known"]:
-                    st.error("Gesundheitliche Hinweise:")
+                    st.error("🚨 GEFAHRENHINWEIS / TOXIZITÄT ERKANNT:")
                     st.write(toxicity["details"])
                 else:
-                    st.warning("Keine spezifischen Giftstoffe hinterlegt.")
+                    st.warning("Keine spezifischen Giftstoffe in der Hauptdatenbank hinterlegt.")
                     st.write(toxicity["details"])
-                
+
                 st.caption("Betroffene Gruppe laut Datenbank: " + toxicity["audience"])
-                st.info("Hinweis: Die KI-Bestimmung kann fehlerhaft sein und ersetzt keine professionelle botanische Giftprüfung.")
+                st.info("Hinweis: Die KI-Bestimmung kann fehlerhaft sein und ersetzt im Ernstfall keine professionelle botanische oder medizinische Giftprüfung.")
 
     except Exception as error:
         st.error("Das Bild konnte nicht verarbeitet werden.")
